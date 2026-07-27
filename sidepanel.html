@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Chat Sidebar</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Header -->
+    <header class="header">
+      <div class="logo">
+        <span class="logo-icon">◈</span>
+        <span class="logo-text">AI Chat</span>
+      </div>
+      <div class="header-actions">
+        <button id="btn-settings" class="icon-btn" title="Settings">⚙</button>
+      </div>
+    </header>
+
+    <!-- Mode Tabs -->
+    <nav class="mode-tabs">
+      <button class="mode-tab active" data-mode="chat">Chat</button>
+      <button class="mode-tab" data-mode="code">Code</button>
+      <button class="mode-tab" data-mode="multi">Multi</button>
+      <button class="mode-tab" data-mode="compare">Compare</button>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main id="main-content">
+      <!-- Chat / Code / Multi views share this structure -->
+      <div id="view-chat" class="view active">
+        <div class="model-selector-bar">
+          <select id="model-select" class="model-select">
+            <option value="">Select a model…</option>
+          </select>
+        </div>
+        <div id="chat-messages" class="messages"></div>
+        <div class="input-area">
+          <button id="btn-clear-chat" class="clear-btn" title="Clear chat" aria-label="Clear chat">✕</button>
+          <textarea id="user-input" placeholder="Type your message…" rows="2"></textarea>
+          <button id="btn-send" class="send-btn" title="Send">➤</button>
+        </div>
+      </div>
+
+      <!-- Compare view (side-by-side) -->
+      <div id="view-compare" class="view">
+        <div class="compare-selectors">
+          <select id="compare-model-a" class="model-select">
+            <option value="">Model A…</option>
+          </select>
+          <select id="compare-model-b" class="model-select">
+            <option value="">Model B…</option>
+          </select>
+        </div>
+        <div class="compare-panes">
+          <div class="compare-pane">
+            <div class="pane-label">Model A</div>
+            <div id="compare-messages-a" class="messages"></div>
+          </div>
+          <div class="compare-pane">
+            <div class="pane-label">Model B</div>
+            <div id="compare-messages-b" class="messages"></div>
+          </div>
+        </div>
+        <div class="input-area">
+          <textarea id="compare-input" placeholder="Ask both models…" rows="2"></textarea>
+          <button id="btn-send-compare" class="send-btn" title="Send to both">➤</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Settings Panel (overlay) -->
+    <div id="settings-panel" class="settings-overlay hidden">
+      <div class="settings-container">
+        <div class="settings-header">
+          <h2>Settings</h2>
+          <button id="btn-close-settings" class="icon-btn">✕</button>
+        </div>
+
+        <div class="settings-body">
+          <section class="settings-section">
+            <h3>Custom AI Providers</h3>
+            <p class="hint">Add OpenAI-compatible or custom endpoints. Keys are stored locally only.</p>
+
+            <div id="providers-list" class="providers-list"></div>
+
+            <div class="add-provider-form">
+              <h4>Add / Edit Provider</h4>
+              <div class="form-row">
+                <label>Provider Name</label>
+                <input type="text" id="provider-name" placeholder="e.g. OpenAI, Groq, Local" />
+              </div>
+              <div class="form-row">
+                <label>API Key</label>
+                <input type="password" id="provider-key" placeholder="sk-…" />
+              </div>
+              <div class="form-row">
+                <label>Base URL / Endpoint</label>
+                <input type="text" id="provider-url" placeholder="https://api.openai.com/v1" />
+              </div>
+              <div class="form-row">
+                <label>Default Model Name</label>
+                <input type="text" id="provider-model" placeholder="gpt-4o-mini" />
+              </div>
+              <div class="form-actions">
+                <button id="btn-fetch-models" class="secondary-btn">Fetch Models</button>
+                <button id="btn-save-provider" class="primary-btn">Save Provider</button>
+              </div>
+              <div id="fetch-status" class="status-msg"></div>
+              <div id="available-models" class="available-models hidden"></div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/sidepanel.js"></script>
+</body>
+</html>
